@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Tiers - Andle IT Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .intro {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .intro h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .tier-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tier {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tier:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .tier.featured {
+            border: 3px solid #3b82f6;
+            position: relative;
+        }
+
+        .tier.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3b82f6;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .tier-header {
+            border-bottom: 3px solid #e5e7eb;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tier-name {
+            font-size: 1.8em;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .tier-price {
+            font-size: 2em;
+            color: #3b82f6;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tier-subtitle {
+            color: #666;
+            font-style: italic;
+        }
+
+        .tier h3 {
+            color: #1e3a8a;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        .tier ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .tier ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tier ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .tier-why {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .value-prop {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .value-prop h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .value-prop .example {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .value-prop .example h3 {
+            color: #dc2626;
+            margin-bottom: 10px;
+        }
+
+        .about {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .about h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #1e3a8a;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 8px;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .cta h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .tier-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tier-price {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Service Tiers</h1>
+        <p>Professional IT & Security Services Tailored to Your Needs</p>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h2>Our Approach</h2>
+            <p>At Andle IT Services, we understand that different organizations have different needs and risk profiles. Rather than a one-size-fits-all pricing model, we offer tiered services designed to match the complexity and criticality of your requirements.</p>
+        </section>
+
+        <div class="tier-container">
+            <div class="tier">
+                <div class="tier-header">
+                    <h2 class="tier-name">Basic Tier</h2>
+                    <div class="tier-price">$120-150/hr</div>
+                    <p class="tier-subtitle">Ideal for: Small businesses establishing their IT foundation</p>
+                </div>
+                
+                <h3>Services Include:</h3>
+                <ul>
+                    <li>General IT support and troubleshooting</li>
+                    <li>System setup and configuration</li>
+                    <li>Network maintenance</li>
+                    <li>Email and productivity tools</li>
+                    <li>Routine security updates</li>
+                </ul>
+
+                <div class="tier-why">
+                    <strong>Why this tier:</strong> Build a relationship with your business, understand your infrastructure, and provide reliable day-to-day support. We become familiar with your systems so we can serve you better as your needs grow.
+                </div>
+            </div>
+
+            <div class="tier featured">
+                <div class="tier-header">
+                    <h2 class="tier-name">Security Tier</h2>
+                    <div class="tier-price">$250-350/hr</div>
+                    <p class="tier-subtitle">Ideal for: Organizations with compliance requirements or valuable data to protect</p>
+                </div>
+                
+                <h3>Services Include:</h3>
+                <ul>
+                    <li>Vulnerability assessments</li>
+                    <li>Penetration testing</li>
+                    <li>Security architecture design and implementation</li>
+                    <li>Incident response and recovery</li>
+                    <li>Compliance consulting (HIPAA, etc.)</li>
+                </ul>
+
+                <div class="tier-why">
+                    <strong>Why this tier:</strong> Leverage military-trained adversarial thinking and federal system security experience to identify and remediate vulnerabilities before they become breaches. Prevent the catastrophic losses that come from security failures.
+                </div>
+            </div>
+
+            <div class="tier">
+                <div class="tier-header">
+                    <h2 class="tier-name">Crisis/Premium Tier</h2>
+                    <div class="tier-price">$500+/hr</div>
+                    <p class="tier-subtitle">Ideal for: Organizations facing active threats or requiring high-stakes security</p>
+                </div>
+                
+                <h3>Services Include:</h3>
+                <ul>
+                    <li>Active breach response and containment</li>
+                    <li>Ransomware recovery and negotiation support</li>
+                    <li>High-stakes security implementations</li>
+                    <li>Retained advisory for organizations with serious exposure</li>
+                    <li>Expert services for critical infrastructure</li>
+                </ul>
+
+                <div class="tier-why">
+                    <strong>Why this tier:</strong> When the cost of failure is measured in hundreds of thousands of dollars, downtime means lives or livelihoods are at risk, or regulatory penalties loom large—you need someone who understands adversarial operations at a military level.
+                </div>
+            </div>
+        </div>
+
+        <section class="value-prop">
+            <h2>Value Proposition</h2>
+            <p>You're not just paying for hours of work—you're investing in <strong>risk mitigation and operational resilience</strong>.</p>
+
+            <div class="example">
+                <h3>Consider the Cost of a Breach</h3>
+                <p>A ransomware attack on a small hospital can cost:</p>
+                <ul>
+                    <li>$500k+ in downtime and recovery</li>
+                    <li>HIPAA violation penalties</li>
+                    <li>Reputation damage</li>
+                    <li>Potential patient safety risks</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Our security assessment might cost $15k. What's preventing that catastrophe worth to you?</strong></p>
+            </div>
+        </section>
+
+        <div class="tagline">
+            "The bad information is designed to be convincing. So are cyber attacks."
+        </div>
+
+        <section class="about">
+            <h2>Background</h2>
+            <p>Andle IT Services is veteran-owned and operated. Our founder served four years as an Information Systems Technician aboard the USS Kearsarge, managing network infrastructure for 1,100+ personnel under adversarial conditions. This experience developed a defense-in-depth mindset and adversarial thinking approach that goes beyond standard IT support.</p>
+            
+            <p style="margin-top: 20px;">We bring military-grade security thinking to civilian organizations that need protection but can't afford dedicated security teams. Our approach is practical, proven, and focused on real-world threats—not just checking compliance boxes.</p>
+        </section>
+
+        <section class="cta">
+            <h2>Get Started</h2>
+            <p>Ready to discuss which tier is right for your organization?</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Email:</strong> <span>[your-email@andleit.com]</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Phone:</strong> <span>[your-phone]</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Location:</strong> <span>Serving Parrish, Daytona Beach, and surrounding areas</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Andle IT Services LLC - Building secure foundations you can trust</p>
+    </footer>
+</body>
+</html>
